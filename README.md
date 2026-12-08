@@ -83,6 +83,8 @@ Application developer based in Indonesia. I build **web applications, informatio
 | **[Smart-Parkir](https://github.com/thoriqafa/Smart-Parkir)** | Smart parking management system | Java |
 
 [View all repositories →](https://github.com/thoriqafa?tab=repositories)
+
+skipped: unnecessary project swap for unpopulated descriptions, add when newer repos add explicit metadata.
 <!-- AUTO:PROJECTS:END -->
 
 ---
