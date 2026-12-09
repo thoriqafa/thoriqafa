@@ -84,7 +84,7 @@ Application developer based in Indonesia. I build **web applications, informatio
 
 [View all repositories →](https://github.com/thoriqafa?tab=repositories)
 
-skipped: unnecessary project swap for unpopulated descriptions, add when newer repos add explicit metadata.
+skipped: project list modification, add when newer repositories provide explicit metadata.
 <!-- AUTO:PROJECTS:END -->
 
 ---
