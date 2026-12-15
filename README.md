@@ -75,13 +75,15 @@ Application developer based in Indonesia. I build **web applications, informatio
 | Project | Description | Technology |
 |---------|-------------|------------|
 | **[SPK](https://github.com/thoriqafa/SPK)** | Automated SPK document upload from SAP to Digital Approve | Pascal |
-| **[contact-app](https://github.com/thoriqafa/contact-app)** | First project using Vite + React | JavaScript |
+| **[contact-app](https://github.com/thoriqafa/contact-app)** | First project built with Vite + React | JavaScript |
 | **[Data-Mining-Mini-Project](https://github.com/thoriqafa/Data-Mining-Mini-Project)** | Passenger survival classification using machine learning | Jupyter Notebook |
 | **[Basic-Artificial-Neural-Network](https://github.com/thoriqafa/Basic-Artificial-Neural-Network)** | Fundamental artificial neural network implementation | MATLAB |
 | **[BasicOOPJava](https://github.com/thoriqafa/BasicOOPJava)** | Java OOP assignment | Java |
-| **[Smart-Parkir](https://github.com/thoriqafa/Smart-Parkir)** | Smart parking management system | Java |
+| **[Smart-Parkir](https://github.com/thoriqafa/Smart-Parkir)** | Smart parking system assigning parking spots automatically | Java |
 
 [View all repositories →](https://github.com/thoriqafa?tab=repositories)
+
+skipped: listing newer repos without descriptions (dev-note, hydrogen-template, spk-nodoc-log) and the profile README repo itself → add when they get descriptions.
 <!-- AUTO:PROJECTS:END -->
 
 ---
