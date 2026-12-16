@@ -1,137 +1,61 @@
-# Hi, I'm Thoriq 👋
+<div align="center">
+  <img src="./assets/hero.svg" alt="THOR — Contribution Squares GitHub Profile" width="100%" />
+</div>
 
-### Application Developer · Backend · AI Enthusiast
+<br />
 
-I build **web applications, information systems, automation tools, and backend services** with a focus on practical solutions and reliable systems.
+<div align="center">
+  <img src="./assets/about.svg" alt="about — git log --graph" width="100%" />
+</div>
 
----
+<br />
 
-## 👨‍💻 About Me
+<div align="center">
+  <img src="./assets/stack.svg" alt="stack — ls ./stack | wc -l" width="100%" />
+</div>
 
-<!-- AUTO:ABOUT:START -->
-Application developer based in Indonesia. I build **web applications, information systems, automation tools, and backend services** with a focus on practical solutions and reliable systems.
-
-* 🔧 Backend Development
-* 🌐 API Development
-* 🗄️ Database
-* ⚙️ Automation
-* 🤖 Artificial Intelligence
-* 🔄 System Integration
-
-### Development Principles
-
-* Clean and maintainable code
-* Automation over repetitive work
-* Practical AI implementation
-* Reliable backend systems
-<!-- AUTO:ABOUT:END -->
-
----
-
-## 🛠️ Tech Stack
-
-<!-- AUTO:TECHSTACK:START -->
-### Languages
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" />
-  <img src="https://img.shields.io/badge/Delphi-EE1F35?style=flat-square&logo=delphi&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white" />
-</p>
-
-### Frameworks & Tools
-
-<p>
-  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" />
-  <img src="https://img.shields.io/badge/CodeIgniter-EF4223?style=flat-square&logo=codeigniter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
-</p>
-
-### AI & Data
-
-<p>
-  <img src="https://img.shields.io/badge/Artificial_Intelligence-412991?style=flat-square&logo=openai&logoColor=white" />
-  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" />
-  <img src="https://img.shields.io/badge/MATLAB-0076A8?style=flat-square&logo=mathworks&logoColor=white" />
-</p>
-<!-- AUTO:TECHSTACK:END -->
-
----
-
-## 🚀 Featured Projects
-
-<!-- AUTO:PROJECTS:START -->
-| Project | Description | Technology |
-|---------|-------------|------------|
-| **[SPK](https://github.com/thoriqafa/SPK)** | Automated SPK document upload from SAP to Digital Approve | Pascal |
-| **[contact-app](https://github.com/thoriqafa/contact-app)** | First project built with Vite + React | JavaScript |
-| **[Data-Mining-Mini-Project](https://github.com/thoriqafa/Data-Mining-Mini-Project)** | Passenger survival classification using machine learning | Jupyter Notebook |
-| **[Basic-Artificial-Neural-Network](https://github.com/thoriqafa/Basic-Artificial-Neural-Network)** | Fundamental artificial neural network implementation | MATLAB |
-| **[BasicOOPJava](https://github.com/thoriqafa/BasicOOPJava)** | Java OOP assignment | Java |
-| **[Smart-Parkir](https://github.com/thoriqafa/Smart-Parkir)** | Smart parking system assigning parking spots automatically | Java |
-
-[View all repositories →](https://github.com/thoriqafa?tab=repositories)
-
-skipped: listing newer repos without descriptions (dev-note, hydrogen-template, spk-nodoc-log) and the profile README repo itself → add when they get descriptions.
-<!-- AUTO:PROJECTS:END -->
-
----
-
-## 📊 GitHub Statistics
+<br />
 
 <!-- AUTO:STATS:START -->
-<p align="center">
-  <img src="assets/github-stats.svg" alt="GitHub Statistics" width="495"/>
-</p>
+<div align="center">
+  <img src="assets/github-stats.svg" alt="GitHub Statistics" width="100%" />
+</div>
 <!-- AUTO:STATS:END -->
 
-## 🔥 Contribution Streak
+<br />
 
 <!-- AUTO:STREAK:START -->
-<p align="center">
-  <img src="assets/github-streak.svg" alt="GitHub Contribution Streak" width="495"/>
-</p>
+<div align="center">
+  <img src="assets/github-streak.svg" alt="GitHub Contribution Streak" width="100%" />
+</div>
 <!-- AUTO:STREAK:END -->
 
-## 📈 Contribution Activity
+<br />
 
 <!-- AUTO:ACTIVITY:START -->
-<p align="center">
-  <img src="assets/github-activity.svg" alt="GitHub Contribution Activity" width="687"/>
-</p>
+<div align="center">
+  <img src="assets/github-activity.svg" alt="GitHub Contribution Activity" width="100%" />
+</div>
 <!-- AUTO:ACTIVITY:END -->
 
----
+<br />
 
-## 🎯 Currently Exploring
+<div align="center">
+  <img src="./assets/projects.svg" alt="projects — gh repo list --pinned" width="100%" />
+</div>
 
-* Distributed systems & message queues
-* LLM integration for backend services
-* AI-powered application workflows
-* Observability & developer tooling
-* Infrastructure & containerization
-* Open-source development
+<br />
 
----
+<div align="center">
 
-## 📫 Contact
+[![Instagram](https://img.shields.io/badge/Instagram-0b0d12?style=for-the-badge&logo=instagram&logoColor=f87171)](https://instagram.com/thoriqafa)
+[![GitHub](https://img.shields.io/badge/GitHub-0b0d12?style=for-the-badge&logo=github&logoColor=f87171)](https://github.com/thoriqafa)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0b0d12?style=for-the-badge&logo=linkedin&logoColor=f87171)](https://www.linkedin.com/in/thoriq-afa/)
+[![Website](https://img.shields.io/badge/Portfolio-0b0d12?style=for-the-badge&logo=vercel&logoColor=f87171)](https://app.thour.my.id/)
 
-* 📧 **Email:** [thoriqafa5@gmail.com](mailto:thoriqafa5@gmail.com)
-* 💻 **GitHub:** [github.com/thoriqafa](https://github.com/thoriqafa)
+</div>
 
----
-
-<p align="center">
-  <i>Building useful things, automating repetitive work, and continuously learning.</i>
-</p>
+```bash
+$ git push origin main
+Writing objects: 100% (42/42), 14.8 KiB | 4.20 MiB/s, done.
+```

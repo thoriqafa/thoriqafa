@@ -6,7 +6,6 @@ import yaml
 from openai import OpenAI
 
 from badges import build_badge_groups, render_badge_groups, validate_badge_content
-from generate_charts import ACTIVITY_WIDTH, STATS_WIDTH, STREAK_WIDTH
 from github_data import get_profile, get_repositories
 from prompts import SYSTEM_PROMPT, build_prompt
 
@@ -15,8 +14,9 @@ CONFIG_FILE = "config/profile.yml"
 README_FILE = "README.md"
 AI_RETRY_COUNT = 3
 
-# Section yang diisi AI.
-AI_SECTIONS = ("ABOUT", "TECHSTACK", "PROJECTS")
+# Section yang diisi AI. Dikosongkan karena README sekarang memakai kartu
+# statis (hero, about, stack, projects) dari folder assets/.
+AI_SECTIONS = ()
 
 # Section yang di-generate dari file SVG (bukan AI).
 SVG_SECTIONS = ("STATS", "STREAK", "ACTIVITY")
@@ -163,13 +163,13 @@ def clean_markdown(content):
 
 
 # Path ditulis manual (bukan os.path.join) supaya README selalu memakai
-# forward slash. Lebarnya diambil dari generate_charts.py supaya SVG dirender
-# pada skala 1:1.
-def centered_image(src, alt, width):
+# forward slash. Kartu dibuat full-width supaya seragam dengan kartu statis
+# dari template.
+def centered_image(src, alt):
     return (
-        '<p align="center">\n'
-        f'  <img src="{src}" alt="{alt}" width="{width}"/>\n'
-        '</p>'
+        '<div align="center">\n'
+        f'  <img src="{src}" alt="{alt}" width="100%" />\n'
+        '</div>'
     )
 
 
@@ -177,7 +177,6 @@ def generate_stats_section():
     return centered_image(
         "assets/github-stats.svg",
         "GitHub Statistics",
-        STATS_WIDTH,
     )
 
 
@@ -185,7 +184,6 @@ def generate_streak_section():
     return centered_image(
         "assets/github-streak.svg",
         "GitHub Contribution Streak",
-        STREAK_WIDTH,
     )
 
 
@@ -193,7 +191,6 @@ def generate_activity_section():
     return centered_image(
         "assets/github-activity.svg",
         "GitHub Contribution Activity",
-        ACTIVITY_WIDTH,
     )
 
 
@@ -338,7 +335,7 @@ def main():
         f"({sum(len(g['badges']) for g in badge_groups)} badges)."
     )
 
-    client = get_ai_client()
+    client = get_ai_client() if AI_SECTIONS else None
 
     updated_readme = readme
 
