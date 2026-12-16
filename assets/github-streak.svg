@@ -3,7 +3,6 @@
   <rect width="840" height="146" rx="10" fill="#0a0c10" stroke="#1e232c"/>
   <rect x="24" y="20" width="10" height="10" rx="2" fill="#ef4444"/>
   <text x="42" y="29" class="mono" font-size="13" font-weight="700" fill="#e6edf3">streak</text>
-  <text x="100" y="29" class="mono" font-size="11.5" fill="#6e7681">git log --since=1.year | wc -l</text>
   <rect x="744" y="15" width="72" height="20" rx="4" fill="#14171f" stroke="#1d222b"/>
   <text x="780.0" y="29" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#f87171">365 days</text>
   <rect x="24" y="50" width="256" height="76" rx="8" fill="#0b0d12" stroke="#1d222b"/>
@@ -14,5 +13,5 @@
   <text x="310" y="108" class="mono" font-size="22" font-weight="700" fill="#ef4444">5<tspan font-size="10.5" fill="#8b949e" dx="6">days</tspan></text>
   <rect x="560" y="50" width="256" height="76" rx="8" fill="#0b0d12" stroke="#1d222b"/>
   <text x="578" y="78" class="mono" font-size="10.5" fill="#c9d1d9">Total Contributions</text>
-  <text x="578" y="108" class="mono" font-size="22" font-weight="700" fill="#e6edf3">354</text>
+  <text x="578" y="108" class="mono" font-size="22" font-weight="700" fill="#e6edf3">355</text>
 </svg>
