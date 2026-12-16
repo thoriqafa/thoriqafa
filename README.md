@@ -4,18 +4,6 @@
 
 <br />
 
-<div align="center">
-  <img src="./assets/about.svg" alt="about — git log --graph" width="100%" />
-</div>
-
-<br />
-
-<div align="center">
-  <img src="./assets/stack.svg" alt="stack — ls ./stack | wc -l" width="100%" />
-</div>
-
-<br />
-
 <!-- AUTO:STATS:START -->
 <div align="center">
   <img src="assets/github-stats.svg" alt="GitHub Statistics" width="100%" />
