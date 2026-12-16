@@ -2,13 +2,9 @@
 """
 Generate kartu statistik GitHub sebagai SVG.
 
-Semua kartu memakai satu design system yang sama (warna, tipografi, radius,
-dan lebar kartu) dan mendukung tema terang/gelap otomatis lewat
-`prefers-color-scheme`, sehingga kartu ikut menyesuaikan saat pengunjung
-memakai dark mode.
-
-Ukuran tiap kartu sengaja dibuat sama dengan atribut `width` di README supaya
-SVG dirender pada skala 1:1 (tidak buram karena diperkecil).
+Semua kartu memakai tema yang sama dengan kartu statis di assets/
+(hero, about, stack, projects): kartu gelap #0a0c10, border #1e232c,
+aksen merah #f87171, font monospace, dan lebar penuh (viewBox 840).
 """
 
 import os
@@ -23,80 +19,48 @@ STATS_SVG = os.path.join(ASSETS_DIR, "github-stats.svg")
 STREAK_SVG = os.path.join(ASSETS_DIR, "github-streak.svg")
 ACTIVITY_SVG = os.path.join(ASSETS_DIR, "github-activity.svg")
 
-STATS_WIDTH = 495
-STATS_HEIGHT = 246
-STREAK_WIDTH = 495
-STREAK_HEIGHT = 152
+CARD_WIDTH = 840
+CARD_PADDING = 24
+HEADER_TOP = 50
 
-# Grid activity: 53 kolom x 7 baris, sel 9px + jarak 3px.
-ACTIVITY_CELL = 9
+CARD_BG = "#0a0c10"
+CARD_BORDER = "#1e232c"
+CELL_BG = "#0b0d12"
+CELL_BORDER = "#1d222b"
+TEXT = "#e6edf3"
+TEXT_SOFT = "#c9d1d9"
+MUTED = "#8b949e"
+FAINT = "#6e7681"
+ACCENT = "#f87171"
+ACCENT_STRONG = "#ef4444"
+ACCENT_DEEP = "#dc2626"
+ACCENT_DARK = "#7f1d1d"
+ACCENT_DARKEST = "#3b0a0e"
+LEVEL_0 = "#14171f"
+
+CELL_WIDTH = 256
+CELL_HEIGHT = 76
+CELL_GAP = 12
+
+# Grid activity: 53 kolom x 7 baris, sel 11px + jarak 3px.
+ACTIVITY_CELL = 11
 ACTIVITY_GAP = 3
 ACTIVITY_STEP = ACTIVITY_CELL + ACTIVITY_GAP
-ACTIVITY_LEFT = 34
+ACTIVITY_LEFT = 56
 ACTIVITY_COLUMNS = 53
-ACTIVITY_WIDTH = ACTIVITY_LEFT + ACTIVITY_COLUMNS * ACTIVITY_STEP - ACTIVITY_GAP + 20
-
-HEADER_HEIGHT = 46
-CARD_RADIUS = 12
-CARD_PADDING = 24
-
-# Palet GitHub: (light, dark). Dipakai lewat CSS variable.
-THEME = {
-    "surface-a": ("#ffffff", "#0d1117"),
-    "surface-b": ("#f6f8fa", "#161b22"),
-    "border": ("#d0d7de", "#30363d"),
-    "header": ("#f6f8fa", "#161b22"),
-    "text": ("#1f2328", "#e6edf3"),
-    "muted": ("#59636e", "#8b949e"),
-    "faint": ("#818b98", "#6e7681"),
-    "level-0": ("#ebedf0", "#21262d"),
-    "level-1": ("#9be9a8", "#0e4429"),
-    "level-2": ("#40c463", "#006d32"),
-    "level-3": ("#30a14e", "#26a641"),
-    "level-4": ("#216e39", "#39d353"),
-    "c-star": ("#bf8700", "#d29922"),
-    "c-fork": ("#0969da", "#58a6ff"),
-    "c-follow": ("#8250df", "#a371f7"),
-    "c-repo": ("#1b7c83", "#39c5cf"),
-    "c-contrib": ("#1a7f37", "#3fb950"),
-    "c-commit": ("#bc4c00", "#f0883e"),
-    "c-pr": ("#bf3989", "#db61a2"),
-    "c-issue": ("#cf222e", "#f85149"),
-}
-
-FONT_STACK = (
-    "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+ACTIVITY_TOP = 62
+ACTIVITY_COLORS = (
+    LEVEL_0,
+    ACCENT_DARKEST,
+    ACCENT_DARK,
+    ACCENT_DEEP,
+    ACCENT,
 )
 
-STYLE_RULES = """
-      .card-frame { stroke: var(--border); stroke-width: 1; }
-      .card-grad-a { stop-color: var(--surface-a); }
-      .card-grad-b { stop-color: var(--surface-b); }
-      .header-fill { fill: var(--header); }
-      .divider { stroke: var(--border); stroke-width: 1; }
-      .title { font-family: FONT; font-size: 15px; font-weight: 600; fill: var(--text); }
-      .subtitle { font-family: FONT; font-size: 11px; fill: var(--muted); }
-      .label { font-family: FONT; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; fill: var(--muted); }
-      .value { font-family: FONT; font-size: 19px; font-weight: 700; }
-      .metric { font-family: FONT; font-size: 30px; font-weight: 700; }
-      .unit { font-family: FONT; font-size: 12px; fill: var(--muted); }
-      .axis { font-family: FONT; font-size: 9px; fill: var(--muted); }
-      .meta { font-family: FONT; font-size: 9px; fill: var(--faint); }
-      .c-star { fill: var(--c-star); }
-      .c-fork { fill: var(--c-fork); }
-      .c-follow { fill: var(--c-follow); }
-      .c-muted { fill: var(--muted); }
-      .c-repo { fill: var(--c-repo); }
-      .c-contrib { fill: var(--c-contrib); }
-      .c-commit { fill: var(--c-commit); }
-      .c-pr { fill: var(--c-pr); }
-      .c-issue { fill: var(--c-issue); }
-      .level-0 { fill: var(--level-0); }
-      .level-1 { fill: var(--level-1); }
-      .level-2 { fill: var(--level-2); }
-      .level-3 { fill: var(--level-3); }
-      .level-4 { fill: var(--level-4); }
-"""
+STYLE = (
+    "  <style>.mono { font-family: ui-monospace, SFMono-Regular, Menlo, "
+    "Monaco, Consolas, monospace; }</style>"
+)
 
 
 def utcnow():
@@ -121,83 +85,48 @@ def format_exact(number):
 # CARD SHELL
 # ============================================================
 
-def theme_css():
-    light = "\n".join(
-        f"        --{name}: {colors[0]};" for name, colors in THEME.items()
-    )
-    dark = "\n".join(
-        f"        --{name}: {colors[1]};" for name, colors in THEME.items()
-    )
-
-    return (
-        "      :root {\n"
-        f"{light}\n"
-        "      }\n"
-        "      @media (prefers-color-scheme: dark) {\n"
-        "        :root {\n"
-        f"{dark}\n"
-        "        }\n"
-        "      }"
-    )
-
-
-def card_open(width, height, aria_label):
-    gradient_id = f"card-{width}x{height}"
-
-    return (
-        f'<svg width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" '
-        f'xmlns="http://www.w3.org/2000/svg" role="img" '
-        f'aria-label="{escape(aria_label)}">\n'
-        "  <defs>\n"
-        f'    <linearGradient id="{gradient_id}" x1="0%" y1="0%" x2="100%" y2="100%">\n'
-        '      <stop offset="0%" class="card-grad-a" />\n'
-        '      <stop offset="100%" class="card-grad-b" />\n'
-        "    </linearGradient>\n"
-        "  </defs>\n"
-        "  <style>\n"
-        f"{theme_css()}\n"
-        f"{STYLE_RULES.replace('FONT', FONT_STACK)}"
-        "  </style>\n"
-        f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" '
-        f'rx="{CARD_RADIUS}" fill="url(#{gradient_id})" class="card-frame" />\n'
-    )
-
-
-def card_header(width, height, title, right_text, aria_label):
-    """
-    Header kartu: sudut atas membulat, sudut bawah rata, plus garis pemisah.
-    """
-    inner = HEADER_HEIGHT - 1
-    svg = card_open(width, height, aria_label)
-
-    svg += (
-        f'  <rect x="1" y="1" width="{width - 2}" height="{inner}" '
-        f'rx="{CARD_RADIUS - 1}" class="header-fill" />\n'
-        f'  <rect x="1" y="{1 + inner // 2}" width="{width - 2}" '
-        f'height="{inner - inner // 2}" class="header-fill" />\n'
-        f'  <line x1="1" y1="{HEADER_HEIGHT}" x2="{width - 1}" '
-        f'y2="{HEADER_HEIGHT}" class="divider" />\n'
-        f'  <text x="{CARD_PADDING}" y="30" class="title">'
-        f"{escape(title)}</text>\n"
+def card_open(width, height, title, subtitle, right_text=None, aria_label=""):
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="100%" role="img" aria-label="{escape(aria_label or title)}">\n'
+        f"{STYLE}\n"
+        f'  <rect width="{width}" height="{height}" rx="10" fill="{CARD_BG}" '
+        f'stroke="{CARD_BORDER}"/>\n'
+        f'  <rect x="{CARD_PADDING}" y="20" width="10" height="10" rx="2" '
+        f'fill="{ACCENT_STRONG}"/>\n'
+        f'  <text x="{CARD_PADDING + 18}" y="29" class="mono" font-size="13" '
+        f'font-weight="700" fill="{TEXT}">{escape(title)}</text>\n'
+        f'  <text x="{CARD_PADDING + 18 + len(title) * 8 + 12}" y="29" class="mono" '
+        f'font-size="11.5" fill="{FAINT}">{escape(subtitle)}</text>\n'
     )
 
     if right_text:
         svg += (
-            f'  <text x="{width - CARD_PADDING}" y="29" class="subtitle" '
-            f'text-anchor="end">{escape(right_text)}</text>\n'
+            f'  <text x="{width - CARD_PADDING}" y="29" text-anchor="end" '
+            f'class="mono" font-size="10" fill="{FAINT}">{escape(right_text)}</text>\n'
         )
 
     return svg
 
 
-def card_footer(svg, width, height, update_time=None):
-    stamp = (update_time or utcnow()).strftime("%Y-%m-%d %H:%M")
-    svg += (
-        f'  <text x="{width - CARD_PADDING}" y="{height - 12}" class="meta" '
-        f'text-anchor="end">Updated {stamp} UTC</text>\n'
+def card_close(svg):
+    return svg + "</svg>"
+
+
+def metric_cell(x, y, label, value, color, unit=""):
+    unit_markup = (
+        f'<tspan font-size="12" fill="{MUTED}" dx="6">{escape(unit)}</tspan>'
+        if unit else ""
     )
-    return svg
+
+    return (
+        f'  <rect x="{x}" y="{y}" width="{CELL_WIDTH}" height="{CELL_HEIGHT}" '
+        f'rx="8" fill="{CELL_BG}" stroke="{CELL_BORDER}"/>\n'
+        f'  <text x="{x + 18}" y="{y + 28}" class="mono" font-size="10" '
+        f'letter-spacing="0.8" fill="{FAINT}">{escape(label.upper())}</text>\n'
+        f'  <text x="{x + 18}" y="{y + 58}" class="mono" font-size="26" '
+        f'font-weight="700" fill="{color}">{escape(str(value))}{unit_markup}</text>\n'
+    )
 
 
 # ============================================================
@@ -205,54 +134,49 @@ def card_footer(svg, width, height, update_time=None):
 # ============================================================
 
 STATS_METRICS = (
-    ("Total Stars", "total_stars", "c-star"),
-    ("Total Forks", "total_forks", "c-fork"),
-    ("Followers", "followers", "c-follow"),
-    ("Following", "following", "c-muted"),
-    ("Repositories", "total_repos", "c-repo"),
-    ("Contributions", "total_contributions", "c-contrib"),
-    ("Commits", "total_commits", "c-commit"),
-    ("Pull Requests", "total_prs", "c-pr"),
-    ("Issues", "total_issues", "c-issue"),
+    ("Total Stars", "total_stars", ACCENT),
+    ("Total Forks", "total_forks", TEXT),
+    ("Followers", "followers", ACCENT),
+    ("Following", "following", MUTED),
+    ("Repositories", "total_repos", ACCENT),
+    ("Contributions", "total_contributions", ACCENT_STRONG),
+    ("Commits", "total_commits", ACCENT_DEEP),
+    ("Pull Requests", "total_prs", ACCENT),
+    ("Issues", "total_issues", MUTED),
 )
 
 STATS_COLUMNS = 3
-STATS_ROW_HEIGHT = 54
 
 
 def generate_stats_svg(data):
-    width = STATS_WIDTH
-    height = STATS_HEIGHT
     username = data.get("username") or ""
+    rows = (len(STATS_METRICS) + STATS_COLUMNS - 1) // STATS_COLUMNS
+    height = (
+        HEADER_TOP
+        + rows * CELL_HEIGHT
+        + (rows - 1) * CELL_GAP
+        + 20
+    )
+    updated = utcnow().strftime("%Y-%m-%d")
 
-    column_width = (width - CARD_PADDING * 2) / STATS_COLUMNS
-    top = HEADER_HEIGHT + 16
-
-    svg = card_header(
-        width,
+    svg = card_open(
+        CARD_WIDTH,
         height,
-        "GitHub Statistics",
-        f"@{username}" if username else None,
+        "stats",
+        f"gh api users/{username}" if username else "gh api users/me",
+        f"Updated {updated} UTC",
         f"GitHub statistics for {username}",
     )
 
-    for index, (label, key, color_class) in enumerate(STATS_METRICS):
+    for index, (label, key, color) in enumerate(STATS_METRICS):
         column = index % STATS_COLUMNS
         row = index // STATS_COLUMNS
-        x = CARD_PADDING + column * column_width
-        y = top + row * STATS_ROW_HEIGHT
+        x = CARD_PADDING + column * (CELL_WIDTH + CELL_GAP)
+        y = HEADER_TOP + row * (CELL_HEIGHT + CELL_GAP)
 
-        svg += (
-            f'  <text x="{x:.0f}" y="{y + 12}" class="label">'
-            f"{escape(label.upper())}</text>\n"
-            f'  <text x="{x:.0f}" y="{y + 42}" class="value {color_class}">'
-            f"{format_number(data.get(key, 0))}</text>\n"
-        )
+        svg += metric_cell(x, y, label, format_number(data.get(key, 0)), color)
 
-    svg = card_footer(svg, width, height)
-    svg += "</svg>"
-
-    return svg
+    return card_close(svg)
 
 
 # ============================================================
@@ -260,58 +184,29 @@ def generate_stats_svg(data):
 # ============================================================
 
 def generate_streak_svg(data):
-    width = STREAK_WIDTH
-    height = STREAK_HEIGHT
+    height = HEADER_TOP + CELL_HEIGHT + 20
+    updated = utcnow().strftime("%Y-%m-%d")
 
     metrics = (
-        ("Current Streak", data.get("current_streak", 0), "days", "c-contrib"),
-        ("Longest Streak", data.get("longest_streak", 0), "days", "c-fork"),
-        (
-            "Total Contributions",
-            data.get("total_contributions", 0),
-            "",
-            "c-follow",
-        ),
+        ("Current Streak", data.get("current_streak", 0), "days", ACCENT),
+        ("Longest Streak", data.get("longest_streak", 0), "days", ACCENT_STRONG),
+        ("Total Contributions", data.get("total_contributions", 0), "", TEXT),
     )
 
-    column_width = (width - CARD_PADDING * 2) / len(metrics)
-    label_y = HEADER_HEIGHT + 28
-    value_y = HEADER_HEIGHT + 80
-
-    svg = card_header(
-        width,
+    svg = card_open(
+        CARD_WIDTH,
         height,
-        "Contribution Streak",
-        "Last 365 days",
+        "streak",
+        "git log --since=1.year | wc -l",
+        f"Updated {updated} UTC",
         f"Contribution streak for {data.get('username') or 'user'}",
     )
 
-    for index, (label, value, unit, color_class) in enumerate(metrics):
-        x = CARD_PADDING + index * column_width
+    for index, (label, value, unit, color) in enumerate(metrics):
+        x = CARD_PADDING + index * (CELL_WIDTH + CELL_GAP)
+        svg += metric_cell(x, HEADER_TOP, label, format_number(value), color, unit)
 
-        if index:
-            divider_x = CARD_PADDING + index * column_width - 12
-            svg += (
-                f'  <line x1="{divider_x:.0f}" y1="{label_y - 12}" '
-                f'x2="{divider_x:.0f}" y2="{value_y + 10}" class="divider" />\n'
-            )
-
-        value_markup = (
-            f'<tspan>{format_number(value)}</tspan>'
-            f'<tspan class="unit" dx="6">{unit}</tspan>'
-        ) if unit else f'<tspan>{format_number(value)}</tspan>'
-
-        svg += (
-            f'  <text x="{x:.0f}" y="{label_y}" class="label">'
-            f"{escape(label.upper())}</text>\n"
-            f'  <text x="{x:.0f}" y="{value_y}" class="metric {color_class}">'
-            f"{value_markup}</text>\n"
-        )
-
-    svg = card_footer(svg, width, height)
-    svg += "</svg>"
-
-    return svg
+    return card_close(svg)
 
 
 # ============================================================
@@ -421,34 +316,33 @@ def generate_activity_svg(data):
     thresholds = quantile_thresholds(entry["count"] for entry in days)
     weeks = build_weeks(days_by_date, today, start_date)
 
-    width = ACTIVITY_WIDTH
-    grid_top = HEADER_HEIGHT + 24
     grid_height = 7 * ACTIVITY_STEP - ACTIVITY_GAP
-    footer_y = grid_top + grid_height + 30
-    height = footer_y + 12
+    footer_y = ACTIVITY_TOP + grid_height + 22
+    height = footer_y + 18
 
     total = data.get("total_contributions", 0)
     suffix = "" if total == 1 else "s"
 
-    svg = card_header(
-        width,
+    svg = card_open(
+        CARD_WIDTH,
         height,
-        "Contribution Activity",
+        "activity",
+        "gh contribution calendar --last-year",
         f"{format_exact(total)} contribution{suffix} in the last year",
         f"Contribution activity for {data.get('username') or 'user'}",
     )
 
     for x, month in month_labels(weeks):
         svg += (
-            f'  <text x="{x}" y="{HEADER_HEIGHT + 14}" class="axis" '
-            f'text-anchor="start">{escape(month)}</text>\n'
+            f'  <text x="{x}" y="{HEADER_TOP - 2}" class="mono" font-size="9" '
+            f'fill="{FAINT}">{escape(month)}</text>\n'
         )
 
     for row, label in WEEKDAY_LABELS.items():
-        y = grid_top + row * ACTIVITY_STEP + ACTIVITY_CELL - 1
+        y = ACTIVITY_TOP + row * ACTIVITY_STEP + ACTIVITY_CELL - 2
         svg += (
-            f'  <text x="{ACTIVITY_LEFT - 6}" y="{y}" class="axis" '
-            f'text-anchor="end">{label}</text>\n'
+            f'  <text x="{ACTIVITY_LEFT - 10}" y="{y}" text-anchor="end" '
+            f'class="mono" font-size="9" fill="{FAINT}">{label}</text>\n'
         )
 
     for column, week in enumerate(weeks):
@@ -458,12 +352,12 @@ def generate_activity_svg(data):
 
             day, count = entry
             x = ACTIVITY_LEFT + column * ACTIVITY_STEP
-            y = grid_top + row * ACTIVITY_STEP
+            y = ACTIVITY_TOP + row * ACTIVITY_STEP
             level = intensity_level(count, thresholds)
 
             svg += (
                 f'  <rect x="{x}" y="{y}" width="{ACTIVITY_CELL}" '
-                f'height="{ACTIVITY_CELL}" rx="2" class="level-{level}">'
+                f'height="{ACTIVITY_CELL}" rx="2" fill="{ACTIVITY_COLORS[level]}">'
             )
 
             if count:
@@ -478,50 +372,47 @@ def generate_activity_svg(data):
             svg += "</rect>\n"
 
     svg += (
-        f'  <text x="{ACTIVITY_LEFT}" y="{footer_y}" class="axis">Less</text>\n'
+        f'  <text x="{ACTIVITY_LEFT}" y="{footer_y}" class="mono" font-size="9" '
+        f'fill="{FAINT}">Less</text>\n'
     )
 
     legend_x = ACTIVITY_LEFT + 34
 
     for level in range(5):
         svg += (
-            f'  <rect x="{legend_x + level * 14}" y="{footer_y - 9}" '
-            f'width="10" height="10" rx="2" class="level-{level}" />\n'
+            f'  <rect x="{legend_x + level * 15}" y="{footer_y - 9}" '
+            f'width="{ACTIVITY_CELL}" height="{ACTIVITY_CELL}" rx="2" '
+            f'fill="{ACTIVITY_COLORS[level]}" />\n'
         )
 
     svg += (
-        f'  <text x="{legend_x + 5 * 14 + 4}" y="{footer_y}" class="axis">'
-        "More</text>\n"
+        f'  <text x="{legend_x + 5 * 15 + 4}" y="{footer_y}" class="mono" '
+        f'font-size="9" fill="{FAINT}">More</text>\n'
     )
 
-    svg = card_footer(svg, width, height)
-    svg += "</svg>"
-
-    return svg
+    return card_close(svg)
 
 
 def generate_empty_activity_svg(username):
-    width = ACTIVITY_WIDTH
     height = 150
+    updated = utcnow().strftime("%Y-%m-%d")
 
-    svg = card_header(
-        width,
+    svg = card_open(
+        CARD_WIDTH,
         height,
-        "Contribution Activity",
-        "No data",
+        "activity",
+        "gh contribution calendar --last-year",
+        f"Updated {updated} UTC",
         f"No contribution activity available for {username}",
     )
 
     svg += (
-        f'  <text x="{width / 2:.0f}" y="{HEADER_HEIGHT + 58}" '
-        'class="subtitle" text-anchor="middle">'
+        f'  <text x="{CARD_WIDTH / 2:.0f}" y="{HEADER_TOP + 50}" '
+        f'text-anchor="middle" class="mono" font-size="11.5" fill="{MUTED}">'
         "No contribution data available</text>\n"
     )
 
-    svg = card_footer(svg, width, height)
-    svg += "</svg>"
-
-    return svg
+    return card_close(svg)
 
 
 # ============================================================
