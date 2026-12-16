@@ -85,7 +85,7 @@ def format_exact(number):
 # CARD SHELL
 # ============================================================
 
-def card_open(width, height, title, subtitle, right_text=None, aria_label=""):
+def card_open(width, height, title, subtitle, pill=None, aria_label=""):
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="100%" role="img" aria-label="{escape(aria_label or title)}">\n'
@@ -96,14 +96,19 @@ def card_open(width, height, title, subtitle, right_text=None, aria_label=""):
         f'fill="{ACCENT_STRONG}"/>\n'
         f'  <text x="{CARD_PADDING + 18}" y="29" class="mono" font-size="13" '
         f'font-weight="700" fill="{TEXT}">{escape(title)}</text>\n'
-        f'  <text x="{CARD_PADDING + 18 + len(title) * 8 + 12}" y="29" class="mono" '
+        f'  <text x="{CARD_PADDING + 18 + len(title) * 8 + 10}" y="29" class="mono" '
         f'font-size="11.5" fill="{FAINT}">{escape(subtitle)}</text>\n'
     )
 
-    if right_text:
+    if pill:
+        pill_width = len(pill) * 7 + 16
+        pill_x = width - CARD_PADDING - pill_width
         svg += (
-            f'  <text x="{width - CARD_PADDING}" y="29" text-anchor="end" '
-            f'class="mono" font-size="10" fill="{FAINT}">{escape(right_text)}</text>\n'
+            f'  <rect x="{pill_x}" y="15" width="{pill_width}" height="20" rx="4" '
+            f'fill="{LEVEL_0}" stroke="{CELL_BORDER}"/>\n'
+            f'  <text x="{pill_x + pill_width / 2:.1f}" y="29" text-anchor="middle" '
+            f'class="mono" font-size="11.5" font-weight="700" fill="{ACCENT}">'
+            f'{escape(pill)}</text>\n'
         )
 
     return svg
@@ -115,16 +120,16 @@ def card_close(svg):
 
 def metric_cell(x, y, label, value, color, unit=""):
     unit_markup = (
-        f'<tspan font-size="12" fill="{MUTED}" dx="6">{escape(unit)}</tspan>'
+        f'<tspan font-size="10.5" fill="{MUTED}" dx="6">{escape(unit)}</tspan>'
         if unit else ""
     )
 
     return (
         f'  <rect x="{x}" y="{y}" width="{CELL_WIDTH}" height="{CELL_HEIGHT}" '
         f'rx="8" fill="{CELL_BG}" stroke="{CELL_BORDER}"/>\n'
-        f'  <text x="{x + 18}" y="{y + 28}" class="mono" font-size="10" '
-        f'letter-spacing="0.8" fill="{FAINT}">{escape(label.upper())}</text>\n'
-        f'  <text x="{x + 18}" y="{y + 58}" class="mono" font-size="26" '
+        f'  <text x="{x + 18}" y="{y + 28}" class="mono" font-size="10.5" '
+        f'fill="{TEXT_SOFT}">{escape(label)}</text>\n'
+        f'  <text x="{x + 18}" y="{y + 58}" class="mono" font-size="22" '
         f'font-weight="700" fill="{color}">{escape(str(value))}{unit_markup}</text>\n'
     )
 
@@ -157,14 +162,13 @@ def generate_stats_svg(data):
         + (rows - 1) * CELL_GAP
         + 20
     )
-    updated = utcnow().strftime("%Y-%m-%d")
 
     svg = card_open(
         CARD_WIDTH,
         height,
         "stats",
         f"gh api users/{username}" if username else "gh api users/me",
-        f"Updated {updated} UTC",
+        username or "me",
         f"GitHub statistics for {username}",
     )
 
@@ -185,7 +189,6 @@ def generate_stats_svg(data):
 
 def generate_streak_svg(data):
     height = HEADER_TOP + CELL_HEIGHT + 20
-    updated = utcnow().strftime("%Y-%m-%d")
 
     metrics = (
         ("Current Streak", data.get("current_streak", 0), "days", ACCENT),
@@ -198,7 +201,7 @@ def generate_streak_svg(data):
         height,
         "streak",
         "git log --since=1.year | wc -l",
-        f"Updated {updated} UTC",
+        "365 days",
         f"Contribution streak for {data.get('username') or 'user'}",
     )
 
@@ -321,14 +324,13 @@ def generate_activity_svg(data):
     height = footer_y + 18
 
     total = data.get("total_contributions", 0)
-    suffix = "" if total == 1 else "s"
 
     svg = card_open(
         CARD_WIDTH,
         height,
         "activity",
-        "gh contribution calendar --last-year",
-        f"{format_exact(total)} contribution{suffix} in the last year",
+        f"gh contribution calendar --last-year",
+        str(total),
         f"Contribution activity for {data.get('username') or 'user'}",
     )
 
@@ -395,14 +397,13 @@ def generate_activity_svg(data):
 
 def generate_empty_activity_svg(username):
     height = 150
-    updated = utcnow().strftime("%Y-%m-%d")
 
     svg = card_open(
         CARD_WIDTH,
         height,
         "activity",
         "gh contribution calendar --last-year",
-        f"Updated {updated} UTC",
+        None,
         f"No contribution activity available for {username}",
     )
 
