@@ -85,7 +85,7 @@ def format_exact(number):
 # CARD SHELL
 # ============================================================
 
-def card_open(width, height, title, subtitle, pill=None, aria_label=""):
+def card_open(width, height, title, pill=None, aria_label=""):
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="100%" role="img" aria-label="{escape(aria_label or title)}">\n'
@@ -96,8 +96,6 @@ def card_open(width, height, title, subtitle, pill=None, aria_label=""):
         f'fill="{ACCENT_STRONG}"/>\n'
         f'  <text x="{CARD_PADDING + 18}" y="29" class="mono" font-size="13" '
         f'font-weight="700" fill="{TEXT}">{escape(title)}</text>\n'
-        f'  <text x="{CARD_PADDING + 18 + len(title) * 8 + 10}" y="29" class="mono" '
-        f'font-size="11.5" fill="{FAINT}">{escape(subtitle)}</text>\n'
     )
 
     if pill:
@@ -167,7 +165,6 @@ def generate_stats_svg(data):
         CARD_WIDTH,
         height,
         "stats",
-        f"gh api users/{username}" if username else "gh api users/me",
         username or "me",
         f"GitHub statistics for {username}",
     )
@@ -200,7 +197,6 @@ def generate_streak_svg(data):
         CARD_WIDTH,
         height,
         "streak",
-        "git log --since=1.year | wc -l",
         "365 days",
         f"Contribution streak for {data.get('username') or 'user'}",
     )
@@ -329,7 +325,6 @@ def generate_activity_svg(data):
         CARD_WIDTH,
         height,
         "activity",
-        f"gh contribution calendar --last-year",
         str(total),
         f"Contribution activity for {data.get('username') or 'user'}",
     )
@@ -402,7 +397,6 @@ def generate_empty_activity_svg(username):
         CARD_WIDTH,
         height,
         "activity",
-        "gh contribution calendar --last-year",
         None,
         f"No contribution activity available for {username}",
     )

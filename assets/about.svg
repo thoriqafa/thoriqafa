@@ -3,7 +3,6 @@
   <rect width="840" height="260" rx="10" fill="#0a0c10" stroke="#1e232c"/>
   <rect x="24" y="20" width="10" height="10" rx="2" fill="#ef4444"/>
   <text x="42" y="29" class="mono" font-size="13" font-weight="700" fill="#e6edf3">about</text>
-  <text x="92" y="29" class="mono" font-size="11.5" fill="#6e7681">git log --graph</text>
   <line x1="33" y1="66" x2="33" y2="88" stroke="#252a34" stroke-width="1.5"/>
   <rect x="28" y="56" width="10" height="10" rx="2" fill="#f87171"/>
   <text x="50" y="65" class="mono" font-size="12.5"><tspan fill="#f87171" font-weight="600">6027f3f</tspan><tspan fill="#8b949e"> (HEAD -&gt; main)</tspan><tspan fill="#c9d1d9">  chore: remove projects card and bash block from README</tspan></text>
