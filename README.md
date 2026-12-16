@@ -29,12 +29,6 @@
 <br />
 
 <div align="center">
-  <img src="./assets/projects.svg" alt="projects — gh repo list --pinned" width="100%" />
-</div>
-
-<br />
-
-<div align="center">
 
 [![Instagram](https://img.shields.io/badge/Instagram-0b0d12?style=for-the-badge&logo=instagram&logoColor=f87171)](https://instagram.com/thoriqafa)
 [![GitHub](https://img.shields.io/badge/GitHub-0b0d12?style=for-the-badge&logo=github&logoColor=f87171)](https://github.com/thoriqafa)
@@ -42,8 +36,3 @@
 [![Website](https://img.shields.io/badge/Portfolio-0b0d12?style=for-the-badge&logo=vercel&logoColor=f87171)](https://app.thour.my.id/)
 
 </div>
-
-```bash
-$ git push origin main
-Writing objects: 100% (42/42), 14.8 KiB | 4.20 MiB/s, done.
-```
