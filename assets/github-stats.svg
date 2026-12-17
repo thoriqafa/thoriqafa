@@ -22,7 +22,7 @@
   <text x="310" y="196" class="mono" font-size="22" font-weight="700" fill="#f87171">20</text>
   <rect x="560" y="138" width="256" height="76" rx="8" fill="#0b0d12" stroke="#1d222b"/>
   <text x="578" y="166" class="mono" font-size="10.5" fill="#c9d1d9">Contributions</text>
-  <text x="578" y="196" class="mono" font-size="22" font-weight="700" fill="#ef4444">355</text>
+  <text x="578" y="196" class="mono" font-size="22" font-weight="700" fill="#ef4444">356</text>
   <rect x="24" y="226" width="256" height="76" rx="8" fill="#0b0d12" stroke="#1d222b"/>
   <text x="42" y="254" class="mono" font-size="10.5" fill="#c9d1d9">Commits</text>
   <text x="42" y="284" class="mono" font-size="22" font-weight="700" fill="#dc2626">57</text>
