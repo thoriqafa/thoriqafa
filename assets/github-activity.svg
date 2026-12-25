@@ -4,7 +4,7 @@
   <rect x="24" y="20" width="10" height="10" rx="2" fill="#ef4444"/>
   <text x="42" y="29" class="mono" font-size="13" font-weight="700" fill="#e6edf3">activity</text>
   <rect x="779" y="15" width="37" height="20" rx="4" fill="#14171f" stroke="#1d222b"/>
-  <text x="797.5" y="29" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#f87171">356</text>
+  <text x="797.5" y="29" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#f87171">358</text>
   <text x="70" y="48" class="mono" font-size="9" fill="#6e7681">Jan</text>
   <text x="140" y="48" class="mono" font-size="9" fill="#6e7681">Feb</text>
   <text x="196" y="48" class="mono" font-size="9" fill="#6e7681">Mar</text>
@@ -20,7 +20,6 @@
   <text x="46" y="85" text-anchor="end" class="mono" font-size="9" fill="#6e7681">Mon</text>
   <text x="46" y="113" text-anchor="end" class="mono" font-size="9" fill="#6e7681">Wed</text>
   <text x="46" y="141" text-anchor="end" class="mono" font-size="9" fill="#6e7681">Fri</text>
-  <rect x="56" y="118" width="11" height="11" rx="2" fill="#14171f"></rect>
   <rect x="56" y="132" width="11" height="11" rx="2" fill="#14171f"></rect>
   <rect x="56" y="146" width="11" height="11" rx="2" fill="#14171f"></rect>
   <rect x="70" y="62" width="11" height="11" rx="2" fill="#14171f"></rect>
@@ -385,6 +384,7 @@
   <rect x="784" y="90" width="11" height="11" rx="2" fill="#14171f"></rect>
   <rect x="784" y="104" width="11" height="11" rx="2" fill="#14171f"></rect>
   <rect x="784" y="118" width="11" height="11" rx="2" fill="#14171f"></rect>
+  <rect x="784" y="132" width="11" height="11" rx="2" fill="#7f1d1d"><title>2 contributions on Dec 25, 2026</title></rect>
   <text x="56" y="179" class="mono" font-size="9" fill="#6e7681">Less</text>
   <rect x="90" y="170" width="11" height="11" rx="2" fill="#14171f" />
   <rect x="105" y="170" width="11" height="11" rx="2" fill="#3b0a0e" />
